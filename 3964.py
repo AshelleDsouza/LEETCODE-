@@ -1,21 +1,25 @@
+
 class Solution:
     def minLights(self, lights: List[int]) -> int:
         n = len(lights)
-        covered = [False] * n
+        diff = [0] * (n + 1)
 
         for i, v in enumerate(lights):
             if v > 0:
-                left = max(0, i - v)
-                right = min(n - 1, i + v)
+                l = max(0, i - v)
+                r = min(n - 1, i + v)
 
-                for j in range(left, right + 1):
-                    covered[j] = True
+                diff[l] += 1
+                diff[r + 1] -= 1
 
         ans = 0
+        cover = 0
         i = 0
 
         while i < n:
-            if covered[i]:
+            cover += diff[i]
+
+            if cover > 0:
                 i += 1
             else:
                 ans += 1
