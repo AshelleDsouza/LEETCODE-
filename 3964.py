@@ -21,6 +21,9 @@ class Solution:
                 i += 1
             else:
                 ans += 1
-                i += 3
+                cover += 1
+                diff[i] += 1
+                diff[min(n, i + 3)] -= 1
+                i += 1
 
         return ans
