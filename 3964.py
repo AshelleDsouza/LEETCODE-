@@ -1,4 +1,3 @@
-
 class Solution:
     def minLights(self, lights: List[int]) -> int:
         n = len(lights)
@@ -8,7 +7,6 @@ class Solution:
             if v > 0:
                 l = max(0, i - v)
                 r = min(n - 1, i + v)
-
                 diff[l] += 1
                 diff[r + 1] -= 1
 
